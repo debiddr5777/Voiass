@@ -1,0 +1,6 @@
+faster-whisper
+sounddevice
+soundfile
+pynput
+PyQt5
+google-genai
