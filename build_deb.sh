@@ -16,6 +16,7 @@ pyinstaller --onefile --windowed \
     --name "$APP_NAME" \
     --hidden-import="ctranslate2" \
     --hidden-import="PyQt5" \
+    --add-data "icon.png:." \
     --collect-all "faster_whisper" \
     --collect-all "ctranslate2" \
     voiass_app.py

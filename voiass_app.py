@@ -13,8 +13,15 @@ import soundfile as sf
 
 from PyQt5.QtWidgets import (QApplication, QWidget, QVBoxLayout, QHBoxLayout, 
                              QPushButton, QLabel, QTextEdit, QFrame, QInputDialog, QLineEdit)
-from PyQt5.QtCore import Qt, QThread, pyqtSignal, QTimer
-from PyQt5.QtGui import QCursor, QFont
+from PyQt5.QtCore import Qt, QThread, pyqtSignal, QTimer, QSize
+from PyQt5.QtGui import QCursor, QFont, QIcon
+
+def resource_path(relative_path):
+    try:
+        base_path = sys._MEIPASS
+    except Exception:
+        base_path = os.path.abspath(".")
+    return os.path.join(base_path, relative_path)
 
 from faster_whisper import WhisperModel
 from pynput import keyboard
@@ -166,18 +173,19 @@ class VoiassApp(QWidget):
         self.layout.setContentsMargins(10, 10, 10, 10)
         
         # ── 1. The Floating Bubble ──
-        self.bubble = QPushButton("🎙", self)
-        self.bubble.setFixedSize(56, 56)
+        self.bubble = QPushButton("", self)
+        self.bubble.setFixedSize(64, 64)
+        self.bubble.setIcon(QIcon(resource_path("icon.png")))
+        self.bubble.setIconSize(QSize(64, 64))
         self.bubble.setCursor(QCursor(Qt.PointingHandCursor))
         self.bubble.clicked.connect(self.show_panel)
         self.bubble.setStyleSheet("""
             QPushButton {
-                background-color: #30d158;
-                color: #000000;
-                border-radius: 28px;
-                font-size: 24px;
+                background-color: transparent;
+                border: none;
+                border-radius: 32px;
             }
-            QPushButton:hover { background-color: #28a745; }
+            QPushButton:hover { background-color: rgba(255, 255, 255, 0.1); }
         """)
         self.layout.addWidget(self.bubble, alignment=Qt.AlignRight | Qt.AlignBottom)
         
@@ -391,7 +399,16 @@ class VoiassApp(QWidget):
         self.is_recording = True
         self.btn_record.setText("⏹ Stop Recording")
         self.btn_record.setStyleSheet("QPushButton { background-color: #ff453a; color: #ffffff; border-radius: 8px; font-size: 14px; font-weight: bold; padding: 10px; } QPushButton:hover { background-color: #e03a30; }")
-        self.bubble.setStyleSheet("QPushButton { background-color: #ff453a; color: #000000; border-radius: 28px; font-size: 24px; }")
+        
+        # Give the bubble a red glow when recording
+        self.bubble.setStyleSheet("""
+            QPushButton {
+                background-color: rgba(255, 69, 58, 0.2);
+                border: 2px solid #ff453a;
+                border-radius: 32px;
+            }
+        """)
+        
         self.status_lbl.setText("🔴 Recording...")
         self.status_lbl.setStyleSheet("color: #ff453a;")
         
@@ -466,7 +483,15 @@ class VoiassApp(QWidget):
         self.btn_record.setText("Record")
         self.btn_record.setEnabled(True)
         self.btn_record.setStyleSheet("QPushButton { background-color: #0a84ff; color: #ffffff; border-radius: 8px; font-size: 14px; font-weight: bold; padding: 10px; } QPushButton:hover { background-color: #0070e0; }")
-        self.bubble.setStyleSheet("QPushButton { background-color: #30d158; color: #000000; border-radius: 28px; font-size: 24px; } QPushButton:hover { background-color: #28a745; }")
+        
+        self.bubble.setStyleSheet("""
+            QPushButton {
+                background-color: transparent;
+                border: none;
+                border-radius: 32px;
+            }
+            QPushButton:hover { background-color: rgba(255, 255, 255, 0.1); }
+        """)
 
     # ── Clipboard Native ──
     def copy_orig(self):
