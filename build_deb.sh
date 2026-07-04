@@ -2,7 +2,7 @@
 set -e
 
 APP_NAME="voiass"
-VERSION="1.0"
+VERSION="1.1"
 PKG_DIR="${APP_NAME}_${VERSION}_amd64"
 
 echo "══════════════════════════════════════════════"
