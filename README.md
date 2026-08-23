@@ -29,9 +29,7 @@ With its frameless Apple-style UI, hardware antialiasing, and native Wayland/X11
 
 ---
 
-## 📸 Screenshots
 
-*(Add your screenshots here)*
 
 ---
 
